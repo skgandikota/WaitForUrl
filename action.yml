@@ -1,0 +1,61 @@
+name: 'WaitForUrl'
+description: 'Poll a URL until it returns the expected HTTP status or body content. Useful for deploy-then-verify pipelines.'
+branding:
+  icon: 'clock'
+  color: 'orange'
+
+inputs:
+  url:
+    description: 'The URL to poll.'
+    required: true
+
+  expected_status:
+    description: 'Expected HTTP status code (e.g. 200). Checked on each poll.'
+    required: false
+    default: '200'
+
+  expected_body:
+    description: 'Substring that must appear in the response body to consider it ready.'
+    required: false
+    default: ''
+
+  method:
+    description: 'HTTP method to use for polling.'
+    required: false
+    default: 'GET'
+
+  headers:
+    description: 'JSON string of headers to include.'
+    required: false
+    default: '{}'
+
+  interval:
+    description: 'Polling interval in seconds.'
+    required: false
+    default: '5'
+
+  timeout:
+    description: 'Maximum time to wait in seconds before failing.'
+    required: false
+    default: '120'
+
+  follow_redirect:
+    description: 'Whether to follow redirects (true/false).'
+    required: false
+    default: 'true'
+
+outputs:
+  status:
+    description: 'The final HTTP status code.'
+  body:
+    description: 'The final response body.'
+  time_elapsed:
+    description: 'Total time elapsed in seconds until success or timeout.'
+  attempts:
+    description: 'Number of polling attempts made.'
+  success:
+    description: 'Whether the expected condition was met (true/false).'
+
+runs:
+  using: 'node20'
+  main: 'index.js'
